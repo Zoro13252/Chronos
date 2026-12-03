@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AppTimeTracker_Chronos_.AppDetailPage"
+             Title="Программа">
+
+    <Grid Padding="16" RowSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto,Auto,*">
+        <Label Grid.Row="0"
+               x:Name="NameLabel"
+               FontSize="22"
+               FontAttributes="Bold"
+               LineBreakMode="TailTruncation" />
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="8">
+            <Button x:Name="SevenDaysButton"
+                    Text="7 дней"
+                    FontSize="13"
+                    HeightRequest="36"
+                    MinimumHeightRequest="36"
+                    Padding="12,4"
+                    Clicked="OnSevenDaysClicked" />
+            <Button x:Name="ThirtyDaysButton"
+                    Text="30 дней"
+                    FontSize="13"
+                    HeightRequest="36"
+                    MinimumHeightRequest="36"
+                    Padding="12,4"
+                    Clicked="OnThirtyDaysClicked" />
+        </HorizontalStackLayout>
+
+        <VerticalStackLayout Grid.Row="2" Spacing="2">
+            <Label x:Name="PeriodTotalLabel"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   Text="Всего: 00:00:00" />
+            <Label x:Name="SummaryLabel"
+                   FontSize="12"
+                   LineBreakMode="TailTruncation"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}" />
+        </VerticalStackLayout>
+
+        <GraphicsView Grid.Row="3"
+                      x:Name="Chart"
+                      HeightRequest="170" />
+
+        <Label Grid.Row="4"
+               x:Name="SelectionLabel"
+               FontSize="13" />
+
+        <Label Grid.Row="5"
+               Text="Тап по столбцу показывает время за день"
+               FontSize="11"
+               VerticalOptions="End"
+               TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}" />
+    </Grid>
+
+</ContentPage>

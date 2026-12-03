@@ -1,0 +1,52 @@
+# Результаты сборки
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+[Ll]og/
+[Ll]ogs/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.slnx.DotSettings.user
+
+# Пакеты и артефакты публикации
+*.nupkg
+*.snupkg
+packages/
+*.apk
+*.aab
+*.ipa
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.msi
+*.pdb
+*.dSYM/
+
+# Результаты тестов
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+
+# Локальная база и логи приложения
+*.db3
+*.db3-shm
+*.db3-wal
+chronos.db3*
+*.log
+
+# ОС
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Служебные заметки для агентов
+AGENTS.md

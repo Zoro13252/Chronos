@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:AppTimeTracker_Chronos_"
+             x:Class="AppTimeTracker_Chronos_.HistoryPage"
+             Title="История">
+
+    <Grid Padding="16" RowSpacing="8" RowDefinitions="Auto,Auto,Auto,Auto,*,Auto">
+        <Grid Grid.Row="0" ColumnDefinitions="Auto,*">
+            <HorizontalStackLayout Spacing="8">
+                <Button x:Name="SevenDaysButton"
+                        Text="7 дней"
+                        FontSize="13"
+                        HeightRequest="36"
+                        MinimumHeightRequest="36"
+                        Padding="12,4"
+                        Clicked="OnSevenDaysClicked" />
+                <Button x:Name="ThirtyDaysButton"
+                        Text="30 дней"
+                        FontSize="13"
+                        HeightRequest="36"
+                        MinimumHeightRequest="36"
+                        Padding="12,4"
+                        Clicked="OnThirtyDaysClicked" />
+            </HorizontalStackLayout>
+
+            <HorizontalStackLayout Grid.Column="1"
+                                   Spacing="8"
+                                   HorizontalOptions="End">
+                <Button x:Name="DaysModeButton"
+                        Text="Дни"
+                        FontSize="13"
+                        HeightRequest="36"
+                        MinimumHeightRequest="36"
+                        Padding="12,4"
+                        Clicked="OnDaysModeClicked" />
+                <Button x:Name="HoursModeButton"
+                        Text="Часы"
+                        FontSize="13"
+                        HeightRequest="36"
+                        MinimumHeightRequest="36"
+                        Padding="12,4"
+                        Clicked="OnHoursModeClicked" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="1" Spacing="2">
+            <Label x:Name="PeriodTotalLabel"
+                   FontSize="16"
+                   FontAttributes="Bold"
+                   Text="Всего: 00:00:00" />
+            <Label x:Name="AverageLabel"
+                   FontSize="12"
+                   LineBreakMode="TailTruncation"
+                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray300}}"
+                   Text="В среднем в день: 00:00:00" />
+        </VerticalStackLayout>
+
+        <GraphicsView Grid.Row="2"
+                      x:Name="Chart"
+                      HeightRequest="140" />
+
+        <Label Grid.Row="3"
+               x:Name="DayHeaderLabel"
+               FontSize="16"
+               FontAttributes="Bold" />
+
+        <CollectionView Grid.Row="4"
+                        x:Name="DayAppsList"
+                        SelectionMode="Single"
+                        SelectionChanged="OnDayAppSelected">
+            <CollectionView.EmptyView>
+                <Label Text="За этот день нет данных..."
+                       TextColor="{StaticResource Gray400}"
+                       HorizontalTextAlignment="Center"
+                       VerticalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:AppUsageRow">
+                    <Grid Padding="0,8" ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding Name}"
+                               FontSize="16"
+                               LineBreakMode="TailTruncation"
+                               VerticalOptions="Center" />
+                        <Label Grid.Column="1"
+                               Text="{Binding Time}"
+                               FontSize="16"
+                               FontAttributes="Bold"
+                               VerticalOptions="Center" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Label Grid.Row="5"
+               Text="Нажмите на столбец, чтобы выбрать день, и на программу — чтобы открыть её график"
+               FontSize="11"
+               TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}" />
+    </Grid>
+
+</ContentPage>
